@@ -1,3 +1,4 @@
+<!-- TODO:  Make better style for containers -->
 <div class="main-head">
   <h1>Finance manager for your phone</h1>
   <p style="text-align: center">
@@ -5,21 +6,22 @@
     <br>
     open source finance manager
   </p>
-  <button>Get started <img src=".//public/icons/favicon.ico" alt="icon" width="24px"></button>
+  <button [routerLink]="['/download']">Get started <img src=".//public/icons/favicon.ico" alt="icon" width="24px"></button>
 </div>
 <div class="main-body ">
   <div class="top-left-container info-container card-info">
     <img src=".//public/icons/favicon.ico" alt="icon" class="feedback-icon">
     <h1>We have:</h1>
     <h2>0</h2>
-    <h3>active users</h3>
+    <!-- TODO: Get download count -->
+    <h3>users</h3>
   </div>
   <div class="bottom-left-container info-container card-info">
     <div class="container-statistics">
       <h2>Statistic</h2>
       <h2>6%</h2>
     </div>
-    <h1>1,089.32</h1>
+    <h1>1,089.32</h1> <!-- Example amount -->
     <div class="container-statistics">
       <p>Saved money amount </p>
       <img src=".//public/icons/favicon.ico" alt="icon" class="icon">
@@ -32,12 +34,14 @@
   <div class="top-right-container info-container card-info">
     <p>App is open source and officially located only on github</p>
     <h1>Last update:</h1>
+    <!-- TODO: Somehow get last commit or release date -->
     <p>13. november, 2026</p>
     <p>version: 1.0.0</p>
   </div>
   <div class="bottom-right-container info-container card-info">
     <h1>Support</h1>
-    <p>If you want to support my project, you can donate money</p>
+    <!-- TODO:  Add hyper link to site where people can donate money -->
+    <p>If you want to support my project, you can <a href="">donate money</a></p>
   </div>
 </div>
 

@@ -18,33 +18,46 @@
   <table>
     <tbody>
       <tr>
-        <td><p>About security and privacy <img src=".//public/icons/favicon.ico" alt=""></p></td>
+        <td (click)="openOption(0)">
+          <p>About security and privacy <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 0"></p>
+          <div class="FAQ-options" [class.open]="activeOption === 0">
+            <button>1st option</button>
+            <button>2nd option</button>
+          </div>
+
+        </td>
       </tr>
       <tr>
-        <td><p>How to install <img src=".//public/icons/favicon.ico" alt=""></p></td>
+        <td (click)="openOption(1)">
+          <p>How to install <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 1"></p>
+          <div class="FAQ-options" [class.open]="activeOption === 1">
+            <button>1st option</button>
+            <button>2nd option</button>
+          </div>
+        </td>
       </tr>
       <tr>
-        <td><p>How to use <img src=".//public/icons/favicon.ico" alt=""></p></td>
+        <td (click)="openOption(2)">
+          <p>How to use <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 2"></p>
+          <div class="FAQ-options" [class.open]="activeOption === 2">
+            <button>1st option</button>
+            <button>2nd option</button>
+          </div>
+        </td>
       </tr>
       <tr>
-        <td><p>How to report a bug <img src=".//public/icons/favicon.ico" alt=""></p></td>
+        <td (click)="openOption(3)">
+          <p>How to report a bug <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 3"></p>
+          <div class="FAQ-options" [class.open]="activeOption === 3">
+            <button>1st option</button>
+            <button>2nd option</button>
+          </div>
+        </td>
       </tr>
     </tbody>
   </table>
 </div>
-
-  <div class="feedback-form-container">
-    <h1>Leave your feedback:</h1>
-    <form class="feedback-form" action="/contacts/leave-feedback" method="POST">
-      <label>Enter your username:</label>
-      <input class="input" type="text" name="username" placeholder="Enter your username" required>
-      <label>Enter your email:</label>
-      <input class="input" type="email" name="email" placeholder="Enter your email" required>
-      <label>Enter your feedback:</label>
-      <textarea class="input" name="feedback" placeholder="Enter your feedback" required sizes="auto"></textarea>
-      <button type="submit">Submit</button>
-    </form>
-  </div>
+  <app-feedback />
 </div>
 <!-- TODO:  Make style and make dynamic -->
 <div class="feedback-container">

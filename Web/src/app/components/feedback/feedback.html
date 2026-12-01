@@ -1,0 +1,14 @@
+<div class="feedback-form-container">
+  <h1>Leave your feedback:</h1>
+  <form class="feedback-form" (ngSubmit)="submitFeedback()" #feedbackForm="ngForm">
+   <label>Enter your username:</label>
+    <input class="input" type="text" name="username" [(ngModel)]="username" placeholder="Enter your username" required>
+    <label>Enter your email:</label>
+    <input class="input" type="email" name="email" [(ngModel)]="email" placeholder="Enter your email" required>
+    <label>Enter your feedback:</label>
+    <textarea class="input" name="feedback" [(ngModel)]="description" placeholder="Enter your feedback" required sizes="auto"></textarea>
+    <label>Enter rating:</label>
+    <input class="input" type="number" name="rating" [(ngModel)]="rating" placeholder="Enter your rating (1-5)" min="1" max="5" required>
+    <button type="submit">Submit</button>
+  </form>
+</div>

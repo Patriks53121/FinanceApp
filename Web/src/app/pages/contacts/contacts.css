@@ -19,6 +19,7 @@ tbody {
 }
 td {
   width: 100%;
+  border-radius: 10px;
 }
 p > img {
   width: 48px;
@@ -80,6 +81,22 @@ p > img {
   border: 2px solid black;
   border-radius: 15px;
   background-color: var(--color-background-secondary);
+}
+
+.FAQ-options {
+  display: none;
+  flex-direction: column;
+}
+.FAQ-options.open {
+  display: flex;
+  flex-direction: column;
+}
+img.open {
+  transition: all 0.2s ease-in-out;
+  transform: rotate(90deg);
+}
+img {
+  transition: all 0.2s ease-in-out;
 }
 
 .feedback-container {

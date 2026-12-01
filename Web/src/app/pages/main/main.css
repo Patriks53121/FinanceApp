@@ -96,8 +96,8 @@ button:hover {
 
 .feedback-icon {
   position: absolute;
-  right: 30px;
-  top: 35px;
+  right: 40px;
+  top: 25%;
   width: 64px;
   height: 128px;
 }

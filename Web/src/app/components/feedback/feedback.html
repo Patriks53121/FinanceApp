@@ -7,8 +7,22 @@
     <input class="input" type="email" name="email" [(ngModel)]="email" placeholder="Enter your email" required>
     <label>Enter your feedback:</label>
     <textarea class="input" name="feedback" [(ngModel)]="description" placeholder="Enter your feedback" required sizes="auto"></textarea>
-    <label>Enter rating:</label>
-    <input class="input" type="number" name="rating" [(ngModel)]="rating" placeholder="Enter your rating (1-5)" min="1" max="5" required>
+    <label>Rate your experience:</label>
+    <div class="rating-stars" role="radiogroup" aria-label="Rating">
+      @for (star of stars; track star) {
+        <button
+          type="button"
+          class="star-button"
+          [class.active]="rating !== null && star <= rating"
+          [attr.aria-label]="'Rate ' + star + ' out of 5'"
+          [attr.aria-checked]="rating === star"
+          role="radio"
+          (click)="setRating(star)">
+          &#9733;
+        </button>
+      }
+    </div>
+    <input type="hidden" name="rating" [(ngModel)]="rating" required>
     <button type="submit">Submit</button>
   </form>
 </div>

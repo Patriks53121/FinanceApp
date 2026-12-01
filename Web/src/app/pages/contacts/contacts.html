@@ -57,44 +57,55 @@
     </tbody>
   </table>
 </div>
-  <app-feedback />
+  <app-feedback></app-feedback>
 </div>
-<!-- TODO:  Make style and make dynamic -->
-<div class="feedback-container">
-  <div class="feedback-card">
-    <h1>ABC</h1>
-    <p>ashdfasfd</p>
-  </div>
-  <div class="feedback-card">
-    <h1>DEF</h1>
-    <p>defghijk</p>
-  </div>
-  <div class="feedback-card">
-    <h1>GHI</h1>
-    <p>klmnopq</p>
-  </div>
-  <div class="feedback-card">
-    <h1>GHI</h1>
-    <p>klmnopq</p>
-  </div>
-  <div class="feedback-card">
-    <h1>GHI</h1>
-    <p>klmnopq</p>
-  </div>
-  <div class="feedback-card">
-    <h1>GHI</h1>
-    <p>klmnopq</p>
-  </div>
-  <div class="feedback-card">
-    <h1>GHI</h1>
-    <p>klmnopq</p>
-  </div>
-  <div class="feedback-card">
-    <h1>GHI</h1>
-    <p>klmnopq</p>
-  </div>
-  <div class="feedback-card">
-    <h1>GHI</h1>
-    <p>klmnopq</p>
+<div class="feedback-slider">
+  <div class="feedback-container">
+    @if (feedbacks | async; as feedbackList){
+      @for (feedback of feedbackList | slice:0:10; track feedback.id) {
+        <div class="feedback-card" (click)="openFeedbackModal(feedback)">
+          <h1 class="feedback-name">{{ feedback.username }}</h1>
+          <p class="feedback-email">{{ feedback.email }}</p>
+          <p class="feedback-description">{{ feedback.description }}</p>
+          <p class="feedback-rating" [attr.aria-label]="'Rating ' + feedback.rating + ' out of 5'">
+            @for (star of stars; track star) {
+              <span class="star" [class.active]="star <= feedback.rating">&#9733;</span>
+            }
+          </p>
+          <p class="feedback-date">{{ feedback.createdAt | date:'yyyy/MM/dd' }}</p>
+        </div>
+      }
+
+      @for (feedback of feedbackList; track feedback.id + '-copy') {
+        <div class="feedback-card" aria-hidden="true" (click)="openFeedbackModal(feedback)">
+          <h1 class="feedback-name">{{ feedback.username }}</h1>
+          <p class="feedback-email">{{ feedback.email }}</p>
+          <p class="feedback-description">{{ feedback.description }}</p>
+          <p class="feedback-rating" [attr.aria-label]="'Rating ' + feedback.rating + ' out of 5'">
+            @for (star of stars; track star) {
+              <span class="star" [class.active]="star <= feedback.rating">&#9733;</span>
+            }
+          </p>
+          <p class="feedback-date">{{ feedback.createdAt | date:'yyyy/MM/dd' }}</p>
+        </div>
+      }
+    }
   </div>
 </div>
+
+@if (selectedFeedback) {
+  <div class="feedback-modal-backdrop" (click)="closeFeedbackModal()">
+    <div class="feedback-modal" (click)="$event.stopPropagation()">
+      <button class="feedback-modal-close" type="button" (click)="closeFeedbackModal()">Close</button>
+      <h1 class="feedback-name">{{ selectedFeedback.username }}</h1>
+      <p class="feedback-email">{{ selectedFeedback.email }}</p>
+      <p class="feedback-description">{{ selectedFeedback.description }}</p>
+      <p class="feedback-rating" [attr.aria-label]="'Rating ' + selectedFeedback.rating + ' out of 5'">
+        @for (star of stars; track star) {
+          <span class="star" [class.active]="star <= selectedFeedback.rating">&#9733;</span>
+        }
+      </p>
+      <p class="feedback-date">{{ selectedFeedback.createdAt | date:'yyyy/MM/dd' }}</p>
+    </div>
+  </div>
+}

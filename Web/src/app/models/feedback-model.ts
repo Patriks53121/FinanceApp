@@ -4,4 +4,5 @@ export interface FeedbackModel {
   email: string;
   description: string;
   rating: number;
+  createdAt: Date | null;
 }

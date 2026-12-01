@@ -1,7 +1,8 @@
 .feedback-container {
-  height: 200px;
+  height: auto;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 10px;
 }
@@ -9,24 +10,75 @@
 .feedback-card {
   border: 1px solid black;
   border-radius: 10px;
-  width: 300px;
+  width: min(100%, 300px);
   padding: 10px;
 }
 
 .feedback-form-container {
-  width: 500px;
-  margin-left: 50px;
-  margin-top: 100px;
-  padding: 0 20px;
-  border: 2px solid black;
+  width: min(100%, 500px);
+  margin: 0;
+  padding: 8px 20px 14px;
+  border: 1px solid var(--color-border);
   border-radius: 15px;
-  background-color: var(--color-background-secondary);
+  background: linear-gradient(160deg, var(--color-surface-elevated), var(--color-surface));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
 }
 
 .feedback-form {
   display: flex;
-  padding: 10px 10px 20px;
+  padding: 10px 6px 12px;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  background: var(--color-background);
+  padding: 10px;
+  color: var(--color-text-primary);
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+textarea.input {
+  resize: none;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  border-color: var(--color-focus);
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.star-button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: rgba(17, 27, 43, 0.9);
+  color: var(--color-text-muted);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.star-button.active {
+  color: var(--color-warning);
+  border-color: rgba(233, 185, 73, 0.6);
+  background: rgba(233, 185, 73, 0.12);
+}
+
+.star-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }

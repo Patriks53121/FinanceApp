@@ -13,11 +13,16 @@ import { FeedbackModel } from '../../models/feedback-model';
 export class Feedback {
   protected feedbackService = inject(FeedbackService);
   readonly feedbackForm = viewChild<NgForm>('feedbackForm');
+  readonly stars = [1, 2, 3, 4, 5];
 
   username = '';
   email = '';
   description = '';
   rating: number | null = null;
+
+  setRating(value: number): void {
+    this.rating = value;
+  }
 
   createFeedback(feedback: FeedbackModel) {
     return this.feedbackService.createFeedback(feedback);
@@ -38,12 +43,13 @@ export class Feedback {
       email: this.email,
       description: this.description,
       rating: this.rating,
+      createdAt: null,
     };
 
     this.createFeedback(feedback).subscribe({
       next: () => {
-        this.feedbackForm()?.resetForm({
-        })
+        this.feedbackForm()?.resetForm({});
+        this.rating = null;
       },
       error: (error) => console.error('Feedback submission failed:', error),
     });

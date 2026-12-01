@@ -3,12 +3,14 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 0 16px;
+  text-align: center;
 }
 
 button {
   border-radius: 50px;
   background-color: var(--color-primary-hover);
-  color: black;
+  color: var(--color-text-inverse);
   font-weight: bold;
 }
 button:hover {
@@ -17,65 +19,59 @@ button:hover {
 
 .main-body {
   position: relative;
-  width: 100%;
-  height: 800px;
-  margin-top: 40px;
-
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-
+  width: min(1320px, 100%);
+  margin: 40px auto 0;
+  min-height: 900px;
+  padding: 0 16px;
   overflow: hidden;
 }
 
 .info-container {
-  background: var(--color-primary);
+  background: linear-gradient(160deg, var(--color-surface-elevated), var(--color-surface));
+  border: 1px solid var(--color-border);
   position: absolute;
+  width: min(24vw, 260px);
   padding: 25px;
   border-radius: 25px;
   backdrop-filter: blur(15px);
   transition: all 0.1s ease-in-out;
+  z-index: 2;
 }
 .info-container:hover {
   transition: all 0.1s ease-in-out;
   scale: 1.05;
-  background: var(--color-primary-hover);
+  border-color: var(--color-primary);
 }
 
 .top-left-container {
-  left: 3%;
-  top: 50px;
-  width: 250px;
+  top: 6%;
+  left: 2%;
 }
 .bottom-left-container {
-  left: 9%;
-  top: 400px;
-  width: 250px;
+  bottom: 12%;
+  left: 6%;
 }
 
 .phone-container {
   position: absolute;
-  top: 85px;
   left: 50%;
-  transform: translate(-50%);
-  width: auto;
-  z-index: 2;
+  bottom: -25%;
+  transform: translateX(-50%);
+  z-index: 1;
 }
 .phone-container img{
   border: 5px solid black;
   border-radius: 30px;
+  width: 450px;
 }
 .top-right-container {
-  right: 5%;
-  top: 150px;
-  width: 240px;
+  top: 10%;
+  right: 2%;
 }
 .bottom-right-container {
-  position: absolute;
-  right: 9%;
-  top: 550px;
+  bottom: 14%;
+  right: 5%;
   padding: 20px 30px;
-  width: 200px;
 }
 
 .feedback {
@@ -95,17 +91,43 @@ button:hover {
 }
 
 .feedback-icon {
+  display: block;
+  margin-left: 12px;
+  width: 48px;
+  height: auto;
+}
+
+.top-left-container {
+  padding-right: 84px;
+}
+
+.user-icon {
   position: absolute;
-  right: 40px;
-  top: 25%;
-  width: 64px;
-  height: 128px;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 0;
+}
+
+.users-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.users-title-row h1 {
+  margin: 0;
 }
 
 .container-statistics {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+}
+
+.container-statistics p {
+  margin: 0;
 }
 
 .icon {
@@ -114,7 +136,61 @@ button:hover {
   padding: 10px;
 }
 
+.money-icon {
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+}
+
 .button-full {
   padding: 20px;
   border-radius: 20px;
+}
+
+@media (max-width: 1100px) {
+  .main-body {
+    min-height: 840px;
+  }
+
+  .info-container {
+    width: min(34vw, 290px);
+  }
+
+  .bottom-left-container {
+    left: 4%;
+  }
+
+  .bottom-right-container {
+    right: 4%;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: auto;
+    overflow: visible;
+    padding-bottom: 20px;
+  }
+
+  .phone-container {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    margin: 0 auto -20%;
+    order: -1;
+  }
+
+  .info-container {
+    position: relative;
+    width: 100%;
+    padding: 18px;
+    transform: none;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
 }

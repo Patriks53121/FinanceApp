@@ -1,4 +1,24 @@
 .contacts {
-  margin-left: 20px;
-  margin-bottom: 20px;
+  margin: 0;
+  padding: 16px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.contacts h1 {
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+}
+
+.contacts p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.contacts a {
+  color: var(--color-primary-light);
+}
+
+.contacts a:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
 }

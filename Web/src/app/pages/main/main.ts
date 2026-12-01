@@ -1,29 +1,25 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import {GithubService} from '../../services/github/github-service';
+import { Observable } from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, AsyncPipe],
   selector: 'app-main',
   styleUrl: './main.css',
   templateUrl: './main.html',
 })
-
-export class Main {
-
+export class Main implements OnInit {
   protected GithubService = inject(GithubService);
 
-  private totalusers: number = 0;
-  private lastversion: string = '';
-  constructor() {
-    this.GithubService.getTotalDownloads().subscribe((total) => {
-      this.totalusers = total;
-    });
-    this.GithubService.getLastVersion().subscribe((version) => {
-      this.lastversion = version;
-    });
-  }
+  private totalUsers: Observable<number> | null = null;
+  private lastVersion: Observable<string> | null = null;
 
+  ngOnInit(): void {
+    this.totalUsers = this.GithubService.getTotalDownloads();
+    this.lastVersion = this.GithubService.getLastVersion();
+  }
 }

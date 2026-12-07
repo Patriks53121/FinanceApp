@@ -43,23 +43,13 @@ var connectionString = new MySql.Data.MySqlClient.MySqlConnectionStringBuilder
 builder.Services.AddDbContext<FeedbackDbContext>(options =>
     options.UseMySQL(connectionString));
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AngularOrigin", policy =>
-    {
-        policy
-            .WithOrigins(
-                "http://localhost:4200",
-                "https://localhost:4200"
-            )
-            .AllowAnyHeader()
-            .AllowAnyMethod();
-    });
-});
+builder.Services.AddCors(o => o.AddPolicy("AllowAll", p =>
+    p.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
 
-app.UseCors("AngularOrigin");
+app.UseCors("AllowAll");
+
 
 if (app.Environment.IsDevelopment())
 {

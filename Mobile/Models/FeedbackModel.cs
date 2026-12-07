@@ -1,4 +1,5 @@
-﻿namespace Mobile.Models;
+﻿
+namespace Mobile.Models;
 
 public class FeedbackModel
 {
@@ -12,6 +13,6 @@ public class FeedbackModel
     
     private int rating { get; set; }
     
-    private DateTime _createdAt { get; } = DateTime.Now;
+    private DateTime _createdAt { get; } = DateTime.UtcNow;
 
 }

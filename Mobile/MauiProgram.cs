@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using Mobile.Data;
 
 namespace Mobile;
 
@@ -14,6 +15,21 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
+        
+        builder.Services.AddSingleton<DatabaseService>(s =>
+        {
+            string dbPath = Path.Combine(
+                FileSystem.AppDataDirectory,
+                "Database", "Finora.db"
+            );
+                
+            Directory.CreateDirectory(
+                Path.GetDirectoryName(dbPath)!
+            );
+                
+            return new DatabaseService(dbPath);
+        });
+        
 
 #if DEBUG
         builder.Logging.AddDebug();

@@ -1,7 +1,13 @@
-﻿namespace Mobile.Models;
+﻿using SQLite;
 
+namespace Mobile.Models;
+
+
+[Table("Budgets")]
 public class BudgetModel
 {
+    
+    [PrimaryKey, AutoIncrement]
     private int _id { get; set; }
     
     private int _categoryId { get; set; }
@@ -16,10 +22,13 @@ public class BudgetModel
     
     private bool _isActive { get; set; }
     
-    private DateTime _createdAt { get; } = DateTime.Now;
+    private DateTime _createdAt { get; } = DateTime.UtcNow;
     
-    private DateTime _updatedAt { get; set; } = DateTime.Now;
-    
-    private DateTime _deletedAt { get; set; }
+    private DateTime _updatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt
+    {
+        get => _updatedAt;
+        set => _updatedAt = value;
+    }
     
 }

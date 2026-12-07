@@ -1,7 +1,12 @@
-﻿namespace Mobile.Models;
+﻿using SQLite;
 
+namespace Mobile.Models;
+
+[Table("Transactions")]
 public class TransactionModel
 {
+    
+    [PrimaryKey, AutoIncrement]
     private int _id { get; set; }
     
     private int _accountId { get; set; }
@@ -12,8 +17,13 @@ public class TransactionModel
     
     private string _description { get; set; }
     
-    private DateTime _createdAt { get; } = DateTime.Now;
+    private DateTime _createdAt { get; } = DateTime.UtcNow;
     
-    private DateTime _updatedAt { get; set; } = DateTime.Now;
+    private DateTime _updatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt
+    {
+        get => _updatedAt;
+        set => _updatedAt = value;
+    }
     
 }

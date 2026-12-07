@@ -15,14 +15,8 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    async Task<FeedbackModel?> LeaveFeedback()
+    async Task<FeedbackModel?> LeaveFeedback(FeedbackModel feedback)
     {
-        FeedbackModel feedback = new FeedbackModel();
-        feedback.Username = "Maui app";
-        feedback.Email = "Maui@App.com";
-        feedback.Description = "This is a test feedback from the Maui app.";
-        feedback.Rating = 5;
-
         try
         {
             return await _feedbackService.CreateFeedbackAsync(feedback);

@@ -20,8 +20,11 @@
         <td (click)="openOption(0)">
           <p>About security and privacy <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 0"></p>
           <div class="FAQ-options" [class.open]="activeOption === 0">
-            <button>1st option</button>
-            <button>2nd option</button>
+            <p>
+              Our application takes security and privacy seriously.
+              We don't collect or store any personal information without your explicit consent...
+              And app is fully offline, so your data is never sent to any server or third-party service.
+            </p>
           </div>
 
         </td>
@@ -30,8 +33,11 @@
         <td (click)="openOption(1)">
           <p>How to install <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 1"></p>
           <div class="FAQ-options" [class.open]="activeOption === 1">
-            <button>1st option</button>
-            <button>2nd option</button>
+            <p>
+              We have page, where you can find link to github repository, where you can find and download source code.
+              Or in the same page you can find link to download .apk file, which you can install on your android device.
+              If you want to change something in code, you can find documentation.
+            </p>
           </div>
         </td>
       </tr>
@@ -39,8 +45,10 @@
         <td (click)="openOption(2)">
           <p>How to use <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 2"></p>
           <div class="FAQ-options" [class.open]="activeOption === 2">
-            <button>1st option</button>
-            <button>2nd option</button>
+            <p>
+              To use the application, simply open it and start exploring its features.
+              If you have any questions or need help, feel free to reach out to us.
+            </p>
           </div>
         </td>
       </tr>
@@ -48,8 +56,11 @@
         <td (click)="openOption(3)">
           <p>How to report a bug <img src=".//public/icons/green/ExpandArrow.svg" alt="" [class.open]="activeOption === 3"></p>
           <div class="FAQ-options" [class.open]="activeOption === 3">
-            <button>1st option</button>
-            <button>2nd option</button>
+            <p>
+              If you encounter a bug or issue while using the application, please report it to us.
+              You can do this by filling out the feedback form on this page, or by contacting us directly via email, phone or any other method.
+              We appreciate your help in making our application better!
+            </p>
           </div>
         </td>
       </tr>

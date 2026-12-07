@@ -7,8 +7,12 @@ export class GithubService {
   private http = inject(HttpClient);
   private apiUrl = 'https://api.github.com/repos/Patriks53121/FinanceApp/releases';
 
+  userCount: Observable<number> | null = null;
+  lastUpdate: Observable<string> | null = null;
+
   getTotalDownloads(): Observable<number> {
-    return this.http.get<any[]>(this.apiUrl).pipe(
+    if(this.userCount != null) return this.userCount;
+    this.userCount = this.http.get<any[]>(this.apiUrl).pipe(
       map((releases) =>
         releases.reduce((total, release) => {
           const releaseDownloads = release.assets.reduce(
@@ -19,10 +23,12 @@ export class GithubService {
         }, 0),
       ),
     );
+    return this.userCount;
   }
 
   getLastVersion(): Observable<string> {
-    return this.http.get<any[]>(this.apiUrl).pipe(
+    if(this.lastUpdate != null) return this.lastUpdate;
+    this.lastUpdate = this.http.get<any[]>(this.apiUrl).pipe(
       map((releases) => {
         if (releases.length > 0) {
           return releases[0].tag_name;
@@ -31,5 +37,6 @@ export class GithubService {
         }
       }),
     );
+    return this.lastUpdate;
   }
 }

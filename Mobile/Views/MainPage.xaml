@@ -1,0 +1,12 @@
+﻿<ContentPage x:Class="Mobile.Views.MainPage"
+             xmlns:mobile="clr-namespace:Mobile">
+
+    <StackLayout 
+        Orientation="Horizontal" 
+        HorizontalOptions="Fill" 
+        Padding="10">
+            
+        <Label Text="Finora" FontSize="20"/>
+    </StackLayout>
+        
+</ContentPage>

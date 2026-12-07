@@ -15,23 +15,33 @@ public class AccountDatabase
 
     public async Task<List<AccountModel>> GetAccounts()
     {
-        return await _databaseService.Database.Table<AccountModel>().ToListAsync();
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<AccountModel>().ToListAsync();
+    }
+    
+    public async Task<AccountModel> GetAccountById(int id)
+    {
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<AccountModel>().Where(a => a.Id == id).FirstOrDefaultAsync();
     }
     
     public async Task<int> SaveAccount(AccountModel account)
     {
-        return await _databaseService.Database.InsertAsync(account);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.InsertAsync(account);
     }
     
-    public Task<int> UpdateAccount(AccountModel account)
+    public async Task<int> UpdateAccount(AccountModel account)
     {
         account.UpdatedAt = DateTime.UtcNow;
         
-        return _databaseService.Database.UpdateAsync(account);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.UpdateAsync(account);
     }
     
-    public Task<int> DeleteAccount(AccountModel account)
+    public async Task<int> DeleteAccount(AccountModel account)
     {
-        return _databaseService.Database.DeleteAsync(account);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.DeleteAsync(account);
     }
 }

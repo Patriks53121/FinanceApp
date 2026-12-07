@@ -13,23 +13,33 @@ public class CategoryDatabase
 
     public async Task<List<CategoryModel>> GetCategories()
     {
-        return await _databaseService.Database.Table<CategoryModel>().ToListAsync();
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<CategoryModel>().ToListAsync();
+    }
+    
+    public async Task<CategoryModel> GetCategoryById(int id)
+    {
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<CategoryModel>().Where(c => c.Id == id).FirstOrDefaultAsync();
     }
     
     public async Task<int> SaveCategory(CategoryModel category)
     {
-        return await _databaseService.Database.InsertAsync(category);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.InsertAsync(category);
     }
     
-    public Task<int> UpdateCategory(CategoryModel category)
+    public async Task<int> UpdateCategory(CategoryModel category)
     {
         category.UpdatedAt = DateTime.UtcNow;
         
-        return _databaseService.Database.UpdateAsync(category);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.UpdateAsync(category);
     }
     
-    public Task<int> DeleteCategory(CategoryModel category)
+    public async Task<int> DeleteCategory(CategoryModel category)
     {
-        return _databaseService.Database.DeleteAsync(category);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.DeleteAsync(category);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using SQLite;
+using SQLiteNetExtensions.Attributes;
 
 namespace Mobile.Models;
 
@@ -6,22 +7,21 @@ namespace Mobile.Models;
 public class ChildCategoryModel
 {
     [PrimaryKey, AutoIncrement]
-    private int _id { get; set; }
-    
-    private int _categoryId { get; set; }
-    
-    private string _name { get; set; }
-    
-    private string _icon { get; set; }
-    
-    private string _color { get; set; }
-    
-    private DateTime _createdAt { get; } = DateTime.UtcNow;
-    
-    private DateTime _updatedAt { get; set; } = DateTime.UtcNow;
-    public DateTime UpdatedAt
-    {
-        get => _updatedAt;
-        set => _updatedAt = value;
-    }
+    public int Id { get; set; }
+
+    [ForeignKey(typeof(CategoryModel))]
+    public int CategoryId { get; set; }
+
+    [ManyToOne]
+    public CategoryModel? Category { get; set; }
+
+    public string Name { get; set; } = string.Empty;
+
+    public string Icon { get; set; } = string.Empty;
+
+    public string Color { get; set; } = string.Empty;
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }

@@ -13,23 +13,33 @@ public class BudgetDatabase
 
     public async Task<List<BudgetModel>> GetBudgets()
     {
-        return await _databaseService.Database.Table<BudgetModel>().ToListAsync();
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<BudgetModel>().ToListAsync();
+    }
+    
+    public async Task<BudgetModel> GetBudgetById(int id)
+    {
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<BudgetModel>().Where(b => b.Id == id).FirstOrDefaultAsync();
     }
     
     public async Task<int> SaveBudget(BudgetModel budget)
     {
-        return await _databaseService.Database.InsertAsync(budget);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.InsertAsync(budget);
     }
     
-    public Task<int> UpdateBudget(BudgetModel budget)
+    public async Task<int> UpdateBudget(BudgetModel budget)
     {
         budget.UpdatedAt = DateTime.UtcNow;
         
-        return _databaseService.Database.UpdateAsync(budget);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.UpdateAsync(budget);
     }
     
-    public Task<int> DeleteBudget(BudgetModel budget)
+    public async Task<int> DeleteBudget(BudgetModel budget)
     {
-        return _databaseService.Database.DeleteAsync(budget);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.DeleteAsync(budget);
     }
 }

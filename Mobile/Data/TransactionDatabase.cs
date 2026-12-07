@@ -13,23 +13,33 @@ public class TransactionDatabase
     
     public async Task<List<TransactionModel>> GetGoals()
     {
-        return await _databaseService.Database.Table<TransactionModel>().ToListAsync();
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<TransactionModel>().ToListAsync();
+    }
+    
+    public async Task<TransactionModel> GetGoalById(int id)
+    {
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<TransactionModel>().Where(g => g.Id == id).FirstOrDefaultAsync();
     }
     
     public async Task<int> SaveGoal(TransactionModel goal)
     {
-        return await _databaseService.Database.InsertAsync(goal);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.InsertAsync(goal);
     }
 
     public async Task<int> UpdateGoal(TransactionModel goal)
     {
         goal.UpdatedAt = DateTime.UtcNow;
         
-        return await _databaseService.Database.UpdateAsync(goal);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.UpdateAsync(goal);
     }
     
     public async Task<int> DeleteGoal(TransactionModel goal)
     {
-        return await _databaseService.Database.DeleteAsync(goal);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.DeleteAsync(goal);
     }
 }

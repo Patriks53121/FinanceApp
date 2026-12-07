@@ -13,23 +13,34 @@ public class ChildCategoryDatabase
 
     public async Task<List<ChildCategoryModel>> GetChildCategories()
     {
-        return await _databaseService.Database.Table<ChildCategoryModel>().ToListAsync();
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<ChildCategoryModel>().ToListAsync();
     }
+    
+    public async Task<ChildCategoryModel> GetChildCategoryById(int id)
+    {
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<ChildCategoryModel>().Where(c => c.Id == id).FirstOrDefaultAsync();
+    }
+    
     
     public async Task<int> SaveChildCategory(ChildCategoryModel childCategory)
     {
-        return await _databaseService.Database.InsertAsync(childCategory);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.InsertAsync(childCategory);
     }
     
-    public Task<int> UpdateChildCategory(ChildCategoryModel childCategory)
+    public async Task<int> UpdateChildCategory(ChildCategoryModel childCategory)
     {
         childCategory.UpdatedAt = DateTime.UtcNow;
         
-        return _databaseService.Database.UpdateAsync(childCategory);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.UpdateAsync(childCategory);
     }
     
-    public Task<int> DeleteChildCategory(ChildCategoryModel childCategory)
+    public async Task<int> DeleteChildCategory(ChildCategoryModel childCategory)
     {
-        return _databaseService.Database.DeleteAsync(childCategory);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.DeleteAsync(childCategory);
     }
 }

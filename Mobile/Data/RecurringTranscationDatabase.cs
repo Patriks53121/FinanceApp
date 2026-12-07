@@ -13,23 +13,33 @@ public class RecurringTranscationDatabase
     
     public async Task<List<RecurringTransactionModel>> GetGoals()
     {
-        return await _databaseService.Database.Table<RecurringTransactionModel>().ToListAsync();
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<RecurringTransactionModel>().ToListAsync();
+    }
+    
+    public async Task<RecurringTransactionModel> GetGoalById(int id)
+    {
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.Table<RecurringTransactionModel>().Where(g => g.Id == id).FirstOrDefaultAsync();
     }
     
     public async Task<int> SaveGoal(RecurringTransactionModel goal)
     {
-        return await _databaseService.Database.InsertAsync(goal);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.InsertAsync(goal);
     }
 
     public async Task<int> UpdateGoal(RecurringTransactionModel goal)
     {
         goal.UpdatedAt = DateTime.UtcNow;
         
-        return await _databaseService.Database.UpdateAsync(goal);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.UpdateAsync(goal);
     }
     
     public async Task<int> DeleteGoal(RecurringTransactionModel goal)
     {
-        return await _databaseService.Database.DeleteAsync(goal);
+        var db = await _databaseService.GetConnectionAsync();
+        return await db.DeleteAsync(goal);
     }
 }

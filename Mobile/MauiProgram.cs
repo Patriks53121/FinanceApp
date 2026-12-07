@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Mobile.Data;
+using Mobile.ViewModels;
+using Mobile.Views;
 
 namespace Mobile;
 
@@ -29,6 +31,11 @@ public static class MauiProgram
                 
             return new DatabaseService(dbPath);
         });
+
+        builder.Services.AddSingleton<FeedbackService>();
+
+        builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddTransient<MainPage>();
         
 
 #if DEBUG

@@ -4,14 +4,11 @@ namespace Mobile.Views;
 
 public partial class MainPage : ContentPage
 {
-    // variables:
-    
-    public MainPage()
+    public MainPage(MainViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = new MainViewModel();
+
+        BindingContext = viewModel;
     }
-    
-    // methods:
 
 }

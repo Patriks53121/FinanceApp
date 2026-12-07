@@ -3,16 +3,16 @@ namespace Mobile.Models;
 
 public class FeedbackModel
 {
-    private Guid _id = Guid.NewGuid();
+    public Guid Id { get; set; } = Guid.NewGuid();
     
-    private string _username { get; set; }
+    public string Username { get; set; } = string.Empty;
     
-    private string _email { get; set; }
+    public string Email { get; set; } = string.Empty;
     
-    private string description { get; set; }
+    public string Description { get; set; } = string.Empty;
     
-    private int rating { get; set; }
+    public int Rating { get; set; }
     
-    private DateTime _createdAt { get; } = DateTime.UtcNow;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
 }

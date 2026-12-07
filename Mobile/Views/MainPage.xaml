@@ -1,12 +1,13 @@
-﻿<ContentPage x:Class="Mobile.Views.MainPage"
-             xmlns:mobile="clr-namespace:Mobile">
+﻿<?xml version="1.0" encoding="utf-8" ?>
 
-    <StackLayout 
-        Orientation="Horizontal" 
-        HorizontalOptions="Fill" 
-        Padding="10">
-            
-        <Label Text="Finora" FontSize="20"/>
-    </StackLayout>
-        
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Mobile.Views.MainPage"
+    Title="Finora">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Button Text="Leave Feedback" Command="{Binding LeaveFeedbackCommand}" />
+    </VerticalStackLayout>
+
 </ContentPage>

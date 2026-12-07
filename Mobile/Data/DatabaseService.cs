@@ -6,22 +6,40 @@ namespace Mobile.Data;
 public class DatabaseService
 {
     private readonly SQLiteAsyncConnection _database;
-    
+    private readonly SemaphoreSlim _initLock = new(1, 1);
+    private bool _initialized;
+
     public DatabaseService(string dbPath)
     {
         _database = new SQLiteAsyncConnection(dbPath);
     }
-
-    public async Task InitializeAsync()
+    
+    public async Task<SQLiteAsyncConnection> GetConnectionAsync()
     {
-        _database.CreateTableAsync<AccountModel>().Wait();
-        _database.CreateTableAsync<CategoryModel>().Wait();
-        _database.CreateTableAsync<ChildCategoryModel>().Wait();
-        _database.CreateTableAsync<TransactionModel>().Wait();
-        _database.CreateTableAsync<RecurringTransactionModel>().Wait();
-        _database.CreateTableAsync<GoalModel>().Wait();
-        _database.CreateTableAsync<BudgetModel>().Wait();
-    }
+        if (_initialized)
+            return _database;
 
-    public SQLiteAsyncConnection Database => _database;
+        await _initLock.WaitAsync();
+        try
+        {
+            if (!_initialized)
+            {
+                await _database.CreateTableAsync<AccountModel>();
+                await _database.CreateTableAsync<CategoryModel>();
+                await _database.CreateTableAsync<ChildCategoryModel>();
+                await _database.CreateTableAsync<TransactionModel>();
+                await _database.CreateTableAsync<RecurringTransactionModel>();
+                await _database.CreateTableAsync<GoalModel>();
+                await _database.CreateTableAsync<BudgetModel>();
+
+                _initialized = true;
+            }
+        }
+        finally
+        {
+            _initLock.Release();
+        }
+
+        return _database;
+    }
 }

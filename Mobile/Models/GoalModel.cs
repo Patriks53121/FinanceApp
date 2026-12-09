@@ -25,4 +25,16 @@ public class GoalModel
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+    public int GoalCompletionPercentage()
+    {
+        if (TargetAmount == 0)
+        {
+            return 0;
+        }
+
+        return (int)(CurrentAmount / TargetAmount * 100);
+    }
+    
+    
 }

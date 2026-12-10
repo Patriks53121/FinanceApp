@@ -34,6 +34,7 @@ public static class MauiProgram
 
         builder.Services.AddSingleton<FeedbackService>();
 
+        
         builder.Services.AddTransient<MainViewModel>();
         builder.Services.AddTransient<MainPage>();
         
